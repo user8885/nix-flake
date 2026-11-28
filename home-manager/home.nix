@@ -3,14 +3,15 @@
 {
 
     imports = [
+        ./modules/xdg-config.nix
+        ./modules/fetch.nix
+
         ./modules/term-shell/init.nix
-            ./modules/de-wm/hyprland/init.nix
-            ./modules/fetch.nix
-            ./xdg-config.nix
+        ./modules/de-wm/hyprland.nix
     ];
     disabledModules = [
         ./modules/flatpak.nix
-            ./modules/de-wm/gnome.nix
+        ./modules/de-wm/gnome.nix
     ];
 
     nixpkgs.config.allowUnfree = true;
@@ -42,10 +43,10 @@
             PATH = "$HOME/.local/bin:$HOME/nix-flake/scripts/dm-scripts:$PATH";
 
             XDG_DATA_DIRS = lib.mkForce "/var/lib/flatpak/exports/share:$HOME/.local/share/flatpak/exports/share:/run/current-system/sw/share:$HOME/.nix-profile/share";
-            XDG_DATA_HOME = lib.mkForce "/home/user/.local/share/";
-            XDG_STATE_HOME = lib.mkForce "/home/user/.local/state/";
-            XDG_CONFIG_HOME = lib.mkForce "/home/user/.config/";
-            XDG_CACHE_HOME = lib.mkForce "/home/user/.cache/";
+            XDG_DATA_HOME = lib.mkForce "$HOME/.local/share/";
+            XDG_STATE_HOME = lib.mkForce "$HOME/.local/state/";
+            XDG_CONFIG_HOME = lib.mkForce "$HOME/.config/";
+            XDG_CACHE_HOME = lib.mkForce "$HOME/.cache/";
 
             _JAVA_OPTIONS = "-Djava.util.prefs.userRoot='$XDG_CONFIG_HOME'/java";
             GNUPGHOME = "$XDG_DATA_HOME/gnupg";
@@ -55,31 +56,25 @@
 
         packages = with pkgs; [
             firefox
-                mpv
-                spotify
-                keepassxc
-                qbittorrent
-                thunar
+            mpv
+            spotify
+            keepassxc
+            qbittorrent
+            thunar
 
-                playerctl
-                pulsemixer
-                btop
-                neovim
-                zoxide
-                starship
-                fastfetch
-                eza
-                dwt1-shell-color-scripts
-                wl-clipboard
-                xclip
-                wget
-                git
-                unzip
+            playerctl
+            pulsemixer
+            btop
+            neovim
+            wl-clipboard
+            xclip
+            wget
+            unzip
 
-                nerd-fonts.jetbrains-mono
-                nerd-fonts.iosevka
-                iosevka
-                ];
+            nerd-fonts.jetbrains-mono
+            nerd-fonts.iosevka
+            iosevka
+        ];
     };
 
     services.home-manager.autoUpgrade = {

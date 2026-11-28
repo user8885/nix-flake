@@ -2,7 +2,12 @@
 
 {
     imports = [
-        ../themes/init.nix
+    ./themes/init.nix
+    ./misc-wc-mods/pkgs.nix
+    ];
+    
+    disabledModules = [
+    ./misc-wc-mods/swayidle.nix
     ];
 
     home.packages = with pkgs; [

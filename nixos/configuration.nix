@@ -12,8 +12,10 @@
     ./hardware-configuration.nix
     ./modules/services.nix
     ./modules/flatpak.nix
+    ./modules/packages.nix
     ./modules/networking.nix
     ./modules/time-locale.nix
+    ./modules/services.nix
   ];
   disabledModules = [
     ./modules/greetd.nix
