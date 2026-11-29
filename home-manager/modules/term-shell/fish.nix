@@ -1,5 +1,6 @@
 { pkgs, lib, ...}:
 {
+  home.packages = with pkgs; [ fish ];
   programs.bash = {
       enable = true;
       initExtra = ''

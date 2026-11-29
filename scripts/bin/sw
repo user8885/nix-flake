@@ -1,24 +1,28 @@
-#!/usr/bin/env fish
+#!/usr/bin/env bash
 
-if test -f "$argv"
-    rm -f ~/.config/wallpaper
+if [ -f "$1" ] && [ -f "$1" ]; then
 
-    ln -rs "$argv" ~/.config/wallpaper
+    rm -f ~/.config/wallpaper1
+    rm -f ~/.config/wallpaper2
 
-    if pgrep -f Xwayland
+    ln -rs "$1" ~/.config/wallpaper1
+    ln -rs "$2" ~/.config/wallpaper2
+
+    if pgrep -f Xwayland; then
         pkill swaybg
-        swaybg -i ~/.config/wallpaper & disown
-    end
+        swaybg -o "HDMI-A-1" -i ~/.config/wallpaper1 & disown
+        swaybg -o "HDMI-A-2" -i ~/.config/wallpaper2 & disown
+    fi
 
-    if pgrep -f Xorg 
-        if not pgrep -f Xwayland 
+    if pgrep -f Xorg; then
+        if ! pgrep -f Xwayland; then
             feh --no-fehbg --bg-fill ~/.config/wallpaper & disown
-        end
-    end
+        fi
+    fi
 else 
     echo \"$argv\" " - is an invalid arg."
     echo "Please use a file path :|"
     echo "Example: /home/\$USER/wallpapers/anime-girl.png"
-end
+fi
 
 exit

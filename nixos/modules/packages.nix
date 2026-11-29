@@ -1,7 +1,8 @@
 { pkgs, config, lib, ... }:
 {
-  # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+
+  programs.hyprland.enable = true;
 
   programs.steam = {
     enable = true;

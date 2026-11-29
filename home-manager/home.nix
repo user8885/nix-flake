@@ -1,4 +1,4 @@
-{ config, pkgs, lib, inputs, ... }: 
+{ config, pkgs, pkgs_unstable, lib, inputs, ... }: 
 
 {
 
@@ -56,7 +56,7 @@
 
         packages = with pkgs; [
             firefox
-            mpv
+            pkgs_unstable.mpv
             spotify
             keepassxc
             qbittorrent

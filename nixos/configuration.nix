@@ -22,7 +22,13 @@
     ./modules/gnome.nix
   ];
 
-  environment.variables = {
+  environment = {
+      variables = {
+      };
+
+      sessionVariables = {
+          NIXOS_OZONE_WL = "1";
+      };
   };
 
   # Bootloader. MUST BE UEFI

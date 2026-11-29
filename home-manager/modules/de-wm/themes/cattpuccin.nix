@@ -1,4 +1,4 @@
-{ config, pkgs, catp_pkg, inputs, ... }:
+{ config, pkgs, catp_pkg, ... }:
 
 {
 config = {
