@@ -1,26 +1,25 @@
-#!/usr/bin/env fish
+#!/usr/bin/env bash
 
-if test -f ~/.config/dm-scripts/config.fish
-    source ~/.config/dm-scripts/config.fish
+if [ -f ~/.config/dm-scripts/config.bash ]; then
+    source ~/.config/dm-scripts/config.bash
 else
-   set _dmenu "dmenu"
-end
+   _dmenu="dmenu"
+   _dmscriptdir=~/scripts/dm-scripts/ 
+fi
 
-set _dmscriptdir $HOME/.local/scripts/dm-scripts/ 
-set _options (ls $_dmscriptdir)
+_options=$(ls $_dmscriptdir)
 
-set choice (printf '%s\n' $_options | \
-    sort | \
+declare -a choice=$(printf '%s\n' $_options | sort | \
     awk '{print NR": "$0}' | \
     $_dmenu -i -l 10 -p "DM-Scripts") || exit 1
 
-set _chosen (echo "$choice" | awk -F ': ' '{print $NF}')
+_chosen=(echo "$choice" | awk -F ': ' '{print $NF}')
 
-if test -n $_chosen 
+if [ -n $_chosen ]; then
     $_dmscriptdir$_chosen &
 else
     exit 1
-end
+fi
 
 disown
 exit 0

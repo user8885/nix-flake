@@ -1,10 +1,10 @@
-#!/usr/bin/env fish
+#!/usr/bin/env bash
 
-set sun (pgrep wlsunset)
+sun=(pgrep wlsunset)
 
-if test -n $sun
+if [ -n ${sun} ]; then
     pkill wlsunset
-end
+fi
 
 wlsunset -T 6500 -t 4700 -S 08:30 -s 18:30 &
 

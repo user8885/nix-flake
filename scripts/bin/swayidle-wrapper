@@ -1,11 +1,11 @@
-#!/usr/bin/env fish
+#!/usr/bin/env bash
 
          #timeout 600 'hyprctl dispatch dpms off' resume 'hyprctl dispatch dpms on' \
 
 swayidle -w \
-         timeout 300 'swaylock -f -l -i ~/.config/wallpaper' \
+         timeout 300 'swaylock -f -l -i ~/.config/wallpaper1' \
          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
-         before-sleep 'swaylock -f -l -i ~/.config/wallpaper' &
+         before-sleep 'swaylock -f -l -i ~/.config/wallpaper1' &
 
 disown
 exit

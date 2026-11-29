@@ -1,14 +1,14 @@
-#!/usr/bin/env fish
+#!/usr/bin/env bash
 
-if test -f ~/.config/dm-scripts/config.fish
-    source ~/.config/dm-scripts/config.fish
+if [ -f ~/.config/dm-scripts/config.bash ]; then
+    source ~/.config/dm-scripts/config.bash
 else
     set _dmenu "dmenu"
     set _dmbrowser "xdg-open"
-end
+fi
 
 # ENGINE - ENGINEURL
-set _options \
+declare -a _options=( \
     "DuckDuckGo - https://duckduckgo.com/?ia=web&origin=funnel_home_searchresults&t=ftsa&q=" \
     "Brave - https://search.brave.com/search?q=" \
     "Google - https://www.google.com/search?q=" \
@@ -17,15 +17,15 @@ set _options \
     "Wikipedia - https://en.wikipedia.org/w/index.php?search=" \
     "ArchWiki - https://wiki.archlinux.org/index.php?search=" \
     "AUR - https://aur.archlinux.org/packages?O=0&K=" \
-    "Startpage - https://www.startpage.com/sp/search?query="
+    "Startpage - https://www.startpage.com/sp/search?query=")
 
-set _enginelist (for _i in $_options; echo $_i; end | sort | \
+declare -a _erginelist=$(printf '%s\n' $_options | sort | \
     awk '{print NR": "$0}' | \
     $_dmenu -i -l 10 -p 'Choose your search engine' || exit 1 )
 
-set _engineurl (echo "$_enginelist" | awk '{print $NF}') 
-set _engine (echo "$_enginelist" | awk '{print $2}')
-set _query (echo "" | $_dmenu -i -p "Search $_engine") || exit 1
+_engineurl=$(echo "$_enginelist" | awk '{print $NF}') 
+_engine=$(echo "$_enginelist" | awk '{print $2}')
+_query=$(echo "" | $_dmenu -i -p "Search $_engine") || exit 1
 
 $_dmbrowser "$_engineurl$_query" & 
 

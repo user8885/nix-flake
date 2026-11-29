@@ -1,13 +1,13 @@
-#!/usr/bin/env fish
+#!/usr/bin/env bash
 
 # change this variable to the theme you prefer
-set _layout "rounded"
-set _term $MY_TERM
-set _theme_dir ~/.config/rofi/layouts/$_layout.rasi
+_layout="rounded"
+_term=${MY_TERM}
+_theme_dir=~/.config/rofi/layouts/${_layout}.rasi
 
 rofi \
     -show drun \
     -show-icons \
-    -terminal $_term \
+    -terminal ${_term} \
     -kb-cancel Escape \
-    -theme $_theme_dir
+    -theme ${_theme_dir}
