@@ -2,8 +2,6 @@
 {
   nixpkgs.config.allowUnfree = true;
 
-  programs.hyprland.enable = true;
-
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play

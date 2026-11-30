@@ -14,5 +14,6 @@
         hyprland
         xdg-desktop-portal-hyprland
         hyprpolkitagent
+        hyprpaper
     ];
 }

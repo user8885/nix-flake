@@ -3,6 +3,7 @@
 {
 
     imports = [
+        ./modules/packages.nix
         ./modules/xdg-config.nix
         ./modules/fetch.nix
 
@@ -53,28 +54,6 @@
 
             QT_QPA_PLATFORMTHEME = "qt6ct";
         };
-
-        packages = with pkgs; [
-            firefox
-            pkgs_unstable.mpv
-            spotify
-            keepassxc
-            qbittorrent
-            thunar
-
-            playerctl
-            pulsemixer
-            btop
-            neovim
-            wl-clipboard
-            xclip
-            wget
-            unzip
-
-            nerd-fonts.jetbrains-mono
-            nerd-fonts.iosevka
-            iosevka
-        ];
     };
 
     services.home-manager.autoUpgrade = {

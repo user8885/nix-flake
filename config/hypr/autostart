@@ -1,17 +1,11 @@
-#!/usr/bin/env fish
+#!/usr/bin/env bash
 
-#xwaylandvideobridge --qwindowtitle xwlvb &
-#/usr/libexec/xdg-desktop-portal-hyprland &
-#/usr/libexec/polkit-mate-authentication-agent-1 &
+~/.nix-profile/libexec/hyprpolkitagent &
 
 waybar-wrapper &
 
-swaybg -o "HDMI-A-1" -i ~/.config/wallpaper1 &
-swaybg -o "HDMI-A-2" -i ~/.config/wallpaper2 &
-
-swaync &
+hyprpaper &
 swayosd-server &
-swayidle-wrapper &
 wlsunset-wrapper &
 
 sleep 2

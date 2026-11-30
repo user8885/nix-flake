@@ -48,8 +48,8 @@ config = {
     home.file.".icons/default".source = "${pkgs.vanilla-dmz}/share/icons/DMZ-Black";
 
     home.file = {
-# gets kvantum theme from the gtk theme package
-# package = pkgs.catppuccin-mocha-flamingo-theme;
+        # gets kvantum theme from the gtk theme package
+        # package = pkgs.catppuccin-mocha-flamingo-theme;
         ".config/Kvantum/kvantum.kvconfig".text = ''
             [General]
             theme=catppuccin-mocha-flamingo
