@@ -35,6 +35,7 @@ in {
 
     home.file = {
         ".local/bin".source = "${flakeDir}/scripts/bin";
+        ".Xresources".source = "${flakeDir}/config/mocha.Xresources";
 
     };
 

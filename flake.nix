@@ -1,7 +1,7 @@
 {
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-        nixpkgs_unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+        #nixpkgs_unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
         nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
         areofyl-fetch.url = "github:areofyl/fetch";
@@ -19,26 +19,26 @@
         system = "x86_64-linux";
 
         pkgs = nixpkgs.legacyPackages.${system}; #.extend catppuccin-overlay;
-        pkgs_unstable = inputs.nixpkgs_unstable.legacyPackages.${system};
+        #pkgs_unstable = inputs.nixpkgs_unstable.legacyPackages.${system};
         catp_pkg = inputs.catppuccin-mocha-flamingo-theme.packages.${system}.default;
     in 
     {
         nixosConfigurations.pc = nixpkgs.lib.nixosSystem {
             inherit system;
             modules = [ 
-            ./nixos/configuration.nix 
+            ./pc/configuration.nix 
             inputs.nix-flatpak.nixosModules.nix-flatpak
             ];
             specialArgs = {
-                inherit inputs pkgs_unstable;
+                inherit inputs; #pkgs_unstable 
             };
         };
 
         homeConfigurations.user = inputs.home-manager.lib.homeManagerConfiguration {
             inherit pkgs;
-            modules = [ ./home-manager/home.nix ];
+            modules = [ ./user/home.nix ];
             extraSpecialArgs = {
-                inherit inputs pkgs_unstable catp_pkg;
+                inherit inputs catp_pkg; #pkgs_unstable 
             };
         };
 

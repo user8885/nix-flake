@@ -135,30 +135,13 @@
         "type": "github"
       }
     },
-    "nixpkgs_unstable": {
-      "locked": {
-        "lastModified": 1795911899,
-        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "areofyl-fetch": "areofyl-fetch",
         "catppuccin-mocha-flamingo-theme": "catppuccin-mocha-flamingo-theme",
         "home-manager": "home-manager",
         "nix-flatpak": "nix-flatpak",
-        "nixpkgs": "nixpkgs_4",
-        "nixpkgs_unstable": "nixpkgs_unstable"
+        "nixpkgs": "nixpkgs_4"
       }
     }
   },

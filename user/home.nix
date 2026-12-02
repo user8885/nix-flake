@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs_unstable, lib, inputs, ... }: 
+{ config, lib, ... }: 
 
 {
 

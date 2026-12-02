@@ -1,12 +1,16 @@
-{ config, pkgs, pkgs_unstable, lib, ...}:
+{ pkgs, ...}:
 {
     home.packages = with pkgs; [
         firefox
-        pkgs_unstable.mpv
+        mpv
         spotify
         keepassxc
         qbittorrent
         thunar
+
+        protonplus
+        bottles
+        gamescope
 
         neovim
         wl-clipboard
