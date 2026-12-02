@@ -9,7 +9,7 @@
 
         home.pointerCursor = {
             gtk.enable = true;
-            name = "DMZ";
+            name = "DMZ-Black";
             size = 24;
             package = pkgs.vanilla-dmz;
         };

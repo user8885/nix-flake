@@ -14,17 +14,14 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/5b43c7fa-461d-4bd0-ab46-1808af9f88d9";
+    { device = "/dev/mapper/cr-root";
       fsType = "ext4";
     };
 
-  fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/39646e3b-675f-4715-a73f-ef0d6069206d";
-      fsType = "ext4";
-    };
+  boot.initrd.luks.devices."cr-root".device = "/dev/disk/by-uuid/c5e90700-7c34-4540-8b14-c861c2c7642d";
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/1AA7-1F77";
+    { device = "/dev/disk/by-uuid/86BB-FA06";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
     };
