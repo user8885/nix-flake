@@ -29,7 +29,8 @@ in {
             "pipewire".source = "${flakeDir}/config/pipewire";
             "wireplumber".source = "${flakeDir}/config/wireplumber";
             "keepassxc".source = "${flakeDir}/config/keepassxc";
-            #"Kvantum".source = "${flakeDir}/config/Kvantum";
+            "gtk-3.0/bookmarks".source = "${flakeDir}/config/gtk-3.0/bookmarks";
+
         };
 
 

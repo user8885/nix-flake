@@ -4,14 +4,33 @@
 
 { config, pkgs, ... }:
 
+
 {
-    boot.loader = {
-        limine = {
-            enable = true;
-            secureBoot.enable = true;
+
+    #chaotic.cachyos-eac.enable = true;
+
+    virtualisation.podman = {
+        enable = true;
+        dockerCompat = true;
+    };
+
+    programs.appimage = {
+        enable = true;
+        binfmt = true;
+    };
+
+    boot = {
+        #kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+
+        loader = {
+            limine = {
+                enable = true;
+                secureBoot.enable = true;
+            };
+
+            efi.canTouchEfiVariables = true;
+            systemd-boot.enable = false;
         };
-        efi.canTouchEfiVariables = true;
-        systemd-boot.enable = false;
     };
 
     nix.settings.experimental-features = ["nix-command" "flakes"];
@@ -28,7 +47,7 @@
     ];
     disabledModules = [
         ./modules/greetd.nix
-            ./modules/gnome.nix
+        ./modules/gnome.nix
     ];
 
     environment = {

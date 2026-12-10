@@ -9,9 +9,12 @@
     localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
   };
 
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
+    lutris
+    gamescope
+    
+    distrobox
+
     sbctl
     neovim 
     home-manager

@@ -113,7 +113,6 @@ hl.workspace_rule({ workspace = "10", monitor = "HDMI-A-2" })
 
 hl.env("XCURSOR_SIZE", "24")
 
--- Source: ~/.config/hypr/keys.conf — convert this file to Lua and ensure it is on Lua's package.path.
 require("keys")
 
 hl.config({
@@ -150,9 +149,9 @@ hl.config({
         },
         shadow = {
             enabled = true,
-            color = "rgba(0,0,0,0.40)",
-            offset = "-5, -5",
-            range = 2,
+            color = "rgba(0,0,0,0.45)",
+            offset = "-3, -3",
+            range = 3,
         },
     },
     animations = {

@@ -9,8 +9,6 @@
         thunar
 
         protonplus
-        bottles
-        gamescope
 
         neovim
         wl-clipboard

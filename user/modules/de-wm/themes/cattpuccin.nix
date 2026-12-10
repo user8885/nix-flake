@@ -8,6 +8,7 @@
         };
 
         home.pointerCursor = {
+            enable = true;
             gtk.enable = true;
             name = "DMZ-Black";
             size = 24;
