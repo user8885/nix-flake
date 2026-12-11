@@ -7,7 +7,12 @@
 
 {
 
-    #chaotic.cachyos-eac.enable = true;
+    chaotic.cachyos-eac.enable = true;
+
+    specialisation.eac.configuration = { pkgs, ... }: {
+        nixpkgs.config.allowUnfreePackages = [ "epic-games-launcher" ];
+        environment.systemPackages = [ pkgs.epic-games-launcher ];
+    };
 
     virtualisation.podman = {
         enable = true;
@@ -24,12 +29,11 @@
 
         loader = {
             limine = {
-                enable = true;
+                enable = false;
                 secureBoot.enable = true;
             };
 
             efi.canTouchEfiVariables = true;
-            systemd-boot.enable = false;
         };
     };
 

@@ -58,6 +58,13 @@ hl.window_rule({
 
 hl.window_rule({
     match = {
+        workspace = 4,
+    },
+    immediate = true,
+})
+
+hl.window_rule({
+    match = {
         class = "gamescope",
     },
     immediate = true,
