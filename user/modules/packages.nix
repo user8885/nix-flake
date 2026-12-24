@@ -21,6 +21,7 @@
         unzip
         playerctl
         ripgrep
+        trash-cli   
 
         nerd-fonts.jetbrains-mono
         nerd-fonts.iosevka

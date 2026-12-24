@@ -8,20 +8,23 @@
     "modules-left": [
         "hyprland/workspaces",
         "custom/seperator",
-        "tray"
+        "hyprland/window",
     ],
     "modules-center": [
-        "hyprland/window"
     ],
 
     "modules-right": [
-        "custom/music",
+        "cpu",
         "custom/seperator",
-        "pulseaudio",
+        "memory",
+        "custom/seperator",
+        "temperature",
+        "custom/seperator",
+        "disk",
+        "custom/seperator",
+        "custom/wttr",
         "custom/seperator",
         "clock",
-        "custom/seperator",
-        "custom/swaync"
     ]
 }
 

@@ -18,7 +18,7 @@
     };
 
     "org/gnome/desktop/interface" = {
-      accent-color = "red";
+      accent-color = "green";
       color-scheme  = "prefer-dark";
     };
 

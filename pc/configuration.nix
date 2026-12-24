@@ -6,39 +6,7 @@
 
 
 {
-
-    chaotic.cachyos-eac.enable = true;
-
-    specialisation.eac.configuration = { pkgs, ... }: {
-        nixpkgs.config.allowUnfreePackages = [ "epic-games-launcher" ];
-        environment.systemPackages = [ pkgs.epic-games-launcher ];
-    };
-
-    virtualisation.podman = {
-        enable = true;
-        dockerCompat = true;
-    };
-
-    programs.appimage = {
-        enable = true;
-        binfmt = true;
-    };
-
-    boot = {
-        #kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
-
-        loader = {
-            limine = {
-                enable = false;
-                secureBoot.enable = true;
-            };
-
-            efi.canTouchEfiVariables = true;
-        };
-    };
-
     nix.settings.experimental-features = ["nix-command" "flakes"];
-    programs.dconf.enable = true; # fixes some error or something 
 
     imports = [ 
         ./hardware-configuration.nix
@@ -54,6 +22,35 @@
         ./modules/gnome.nix
     ];
 
+    zramSwap = {
+        enable = true;
+        memoryPercent = 25;
+    };
+
+    chaotic.cachyos-eac.enable = true;
+
+    virtualisation.podman = {
+        enable = true;
+        dockerCompat = true;
+    };
+
+    programs.appimage = {
+        enable = true;
+        binfmt = true;
+    };
+
+    boot = {
+        #kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+        loader = {
+            limine = {
+                enable = false;
+                secureBoot.enable = true;
+            };
+            efi.canTouchEfiVariables = true;
+        };
+    };
+
+
     environment = {
         variables = {
         };
@@ -63,6 +60,7 @@
         };
     };
 
+    programs.dconf.enable = true; # fixes some error or something 
     programs.fish.enable = true;
 
     programs.xwayland.enable = true;
@@ -80,8 +78,6 @@
         isNormalUser = true;
         description = "user";
         extraGroups = [ "networkmanager" "wheel" ];
-        packages = with pkgs; [
-        ];
     };
 
     # security.pam.services.hyprlock = {};
@@ -102,13 +98,13 @@
     # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
     system.stateVersion = "25.05"; # Did you read the comment? NO LOL.
 
-        system.autoUpgrade = {
-            enable = true;
-            flake = "/home/user/nix-flake/"; # e.g., inputs.self.outPath
-                flags = [
-                "--commit-lock-file" # Automatically commits changes
-                ];
-            dates = "weekly"; # Schedule time
-        };
+    system.autoUpgrade = {
+        enable = true;
+        flake = "/home/user/nix-flake/"; # e.g., inputs.self.outPath
+            flags = [
+            "--commit-lock-file" # Automatically commits changes
+            ];
+        dates = "weekly"; # Schedule time
+    };
 
 }

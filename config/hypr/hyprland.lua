@@ -142,11 +142,11 @@ hl.config({
         layout = "dwindle",
         -- Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
         allow_tearing = true,
-        border_size = 3,
+        border_size = 2,
     },
     decoration = {
         -- See https://wiki.hyprland.org/Configuring/Variables/ for more
-        rounding = 6,
+        rounding = 0,
         blur = {
             enabled = true,
             size = 8,

@@ -10,9 +10,10 @@
   };
 
   environment.systemPackages = with pkgs; [
-    lutris
-    gamescope
-    
+   lutris
+   gamescope
+   gamemode
+
     distrobox
 
     sbctl

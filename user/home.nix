@@ -52,6 +52,7 @@
             _JAVA_OPTIONS = "-Djava.util.prefs.userRoot='$XDG_CONFIG_HOME'/java";
             GNUPGHOME = "$XDG_DATA_HOME/gnupg";
 
+            NH_FLAKE = "$HOME/nix-flake/";
             QT_QPA_PLATFORMTHEME = "qt6ct";
         };
     };
