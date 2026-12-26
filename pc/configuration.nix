@@ -15,10 +15,11 @@
         ./modules/packages.nix
         ./modules/networking.nix
         ./modules/time-locale.nix
+        ./modules/virt-container.nix
         ./modules/services.nix
+        ./modules/hyprland.nix
     ];
     disabledModules = [
-        ./modules/greetd.nix
         ./modules/gnome.nix
     ];
 
@@ -28,16 +29,6 @@
     };
 
     chaotic.cachyos-eac.enable = true;
-
-    virtualisation.podman = {
-        enable = true;
-        dockerCompat = true;
-    };
-
-    programs.appimage = {
-        enable = true;
-        binfmt = true;
-    };
 
     boot = {
         #kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
@@ -59,19 +50,6 @@
             NIXOS_OZONE_WL = "1";
         };
     };
-
-    programs.dconf.enable = true; # fixes some error or something 
-    programs.fish.enable = true;
-
-    programs.xwayland.enable = true;
-    xdg.portal.enable = true;
-    xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk pkgs.xdg-desktop-portal-hyprland ];
-    xdg.portal.config.common.default = "xdg-desktop-portal-hyprland";
-
-    programs.virt-manager.enable = true;
-    users.groups.libvirtd.members = ["user"];
-    virtualisation.libvirtd.enable = true;
-    virtualisation.spiceUSBRedirection.enable = true;
 
     # Define a user account. Don't forget to set a password with ‘passwd’.
     users.users.user = {

@@ -65,17 +65,16 @@ hl.window_rule({
 
 hl.window_rule({
     match = {
-        class = "gamescope",
+        class = "steam",
     },
-    immediate = true,
     workspace = "3 silent",
 })
 
 hl.window_rule({
     match = {
-        class = "steam",
+        class = "steam_app_default",
     },
-    workspace = "3 silent",
+    float = true,
 })
 
 hl.window_rule({
@@ -155,7 +154,7 @@ hl.config({
             ignore_opacity = true,
         },
         shadow = {
-            enabled = true,
+            enabled = false,
             color = "rgba(0,0,0,0.45)",
             offset = "-3, -3",
             range = 3,

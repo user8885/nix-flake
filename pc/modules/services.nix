@@ -2,16 +2,13 @@
 
 {
     services = {
+        fwupd.enable = true;
         openssh.enable = true;
-
         mullvad-vpn.enable = true;
-
         dbus.implementation = "broker";
 
         xserver = {
             enable = true;
-
-            # Enable/Disable display manager DISABLE TO BOOT TO TTY MUST BE LIGHTDM WTH??
             displayManager.lightdm.enable = false;
 
             xkb = {
@@ -29,9 +26,8 @@
         #services.displayManager.autoLogin.user = "user";
 
         gvfs.enable = true; # Mount, trash, and other functionalities
-            tumbler.enable = true; # Thumbnail support for images
-
-            printing.enable = true;
+        tumbler.enable = true; # Thumbnail support for images
+        printing.enable = true;
 
     };
 

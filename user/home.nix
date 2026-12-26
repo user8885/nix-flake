@@ -11,8 +11,8 @@
         ./modules/de-wm/hyprland.nix
     ];
     disabledModules = [
-        ./modules/flatpak.nix
         ./modules/de-wm/gnome.nix
+        ./modules/flatpak.nix
     ];
 
     nixpkgs.config.allowUnfree = true;
