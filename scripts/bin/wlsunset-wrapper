@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+sun=(pgrep wlsunset)
+
+if [ -n ${sun} ]; then
+    pkill wlsunset
+fi
+
+wlsunset -T 6500 -t 5900 -S 08:30 -s 18:30 &
+
+disown
+exit

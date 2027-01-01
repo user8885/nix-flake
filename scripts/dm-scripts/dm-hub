@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+if [ -f ~/.config/dm-scripts/config.bash ]; then
+    source ~/.config/dm-scripts/config.bash
+else
+   _dmenu="dmenu"
+   _dmscriptdir=~/scripts/dm-scripts/ 
+fi
+
+_options=$(ls $_dmscriptdir)
+
+declare -a choice=$(printf '%s\n' $_options | sort | \
+    awk '{print NR": "$0}' | \
+    $_dmenu -i -l 10 -p "DM-Scripts") || exit 1
+
+_chosen=(echo "$choice" | awk -F ': ' '{print $NF}')
+
+if [ -n $_chosen ]; then
+    $_dmscriptdir$_chosen &
+else
+    exit 1
+fi
+
+disown
+exit 0

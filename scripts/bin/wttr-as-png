@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+_wttrin_dir=/tmp/
+_wttrin_file="Parkersburg.png?u"
+_wttrin_file_path=${_wttrin_dir}/${_wttrin_file}
+
+clean () {
+    if [ -f ${_wttrin_file_path} ]; then
+        rm ${_wttrin_file_path}
+    fi
+}
+
+fail () {
+    echo "wttr-as-png failed \_||_/"
+}
+
+clean
+wget -P ${_wttrin_dir} "wttr.in/${_wttrin_file}" && \
+    xdg-open ${_wttrin_file_path} || \
+    fail
+
+clean
+exit

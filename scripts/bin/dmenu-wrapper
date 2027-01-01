@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+layout="rounded"
+theme_dir='~/.config/rofi/layouts/'${layout}'.rasi'
+
+rofi \
+    -dmenu \
+    -theme "${theme_dir}"

@@ -1,0 +1,14 @@
+[General]
+Default Identity=2041738338
+
+[Identity #0]
+Default Domain=pc
+Disable Fcc=false
+Disable Spam=false
+Identity=user
+Image Location=
+Inline Signature=
+Name=user
+Override Encryption Defaults=false
+Signature Enabled=false
+uoid=2041738338

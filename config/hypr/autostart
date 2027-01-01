@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+~/.nix-profile/libexec/hyprpolkitagent &
+
+waybar-wrapper &
+
+hyprpaper &
+swayosd-server &
+
+sleep 2
+
+mullvad-vpn &
+keepassxc &
+nm-applet &
+blueman-applet &
+steam -silent &
+qbittorrent &
+
+disown (jobs -p)
+exit

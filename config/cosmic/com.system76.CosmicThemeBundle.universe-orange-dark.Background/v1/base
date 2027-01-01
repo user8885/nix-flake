@@ -1,0 +1,10 @@
+(
+    output: "all",
+    source: Path("/nix/store/b9whzi2ann1cywgpmalx9jsgkws1i64z-cosmic-theme-bundles-0-unstable-2026-12-10/share/backgrounds/cosmic/seth-universe-orange-dark.png"),
+    filter_by_theme: false,
+    rotation_frequency: 300,
+    transition_duration: 500,
+    filter_method: Lanczos,
+    scaling_mode: Zoom,
+    sampling_method: Alphanumeric,
+)

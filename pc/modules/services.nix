@@ -1,0 +1,50 @@
+{ config, pkgs, ... }:
+
+{
+    services = {
+        fwupd.enable = true;
+        mullvad-vpn.enable = true;
+        openssh.enable = true;
+
+        dbus.implementation = "broker";
+
+        xserver = {
+            enable = true;
+            displayManager.lightdm.enable = false;
+
+            xkb = {
+                layout = "us";
+                options = "caps:swapescape";
+                variant = "";
+            };
+
+            # Enable touchpad support (enabled default in most desktopManager).
+            # libinput.enable = true;
+        };
+
+        gvfs.enable = true; # Mount, trash, and other functionalities
+        tumbler.enable = true; # Thumbnail support for images
+        printing.enable = true;
+
+    };
+
+    ## Bluetooth
+    hardware.bluetooth.enable = true; # enables support for Bluetooth
+    hardware.bluetooth.powerOnBoot = true; # powers up the default Bluetooth controller on boot
+    services.blueman.enable = true;
+
+    ## Audio
+    services.pulseaudio.enable = false;
+    security.rtkit.enable = true;
+    services.pipewire = {
+        enable = true;
+        alsa.enable = true;
+        alsa.support32Bit = true;
+        pulse.enable = true;
+
+    # use the example session manager (no others are packaged yet so this is enabled by default,
+    # no need to redefine it in your config for now)
+    #media-session.enable = true;
+    };
+
+}

@@ -1,0 +1,24 @@
+// -*- mode: jsonc -*-
+{
+    "position": "top", 
+    "output": "HDMI-A-1",
+
+    "include": [ "$HOME/.config/waybar/modules.jsonc" ],
+
+    "modules-left": [
+        "hyprland/workspaces",
+        "custom/seperator",
+        "hyprland/window",
+    ],
+    "modules-center": [
+    ],
+
+    "modules-right": [
+        "tray",
+        "custom/seperator",
+        "pulseaudio",
+        "custom/seperator",
+        "custom/swaync"
+    ]
+}
+

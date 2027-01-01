@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+pkill waybar
+waybar -c $HOME/.config/waybar/b1.jsonc &
+waybar -c $HOME/.config/waybar/b2.jsonc &
+
+disown
+exit

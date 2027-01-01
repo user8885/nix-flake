@@ -1,0 +1,13 @@
+[Debug]
+Tracer=null
+
+[%General]
+Driver=QMYSQL
+
+[QMYSQL]
+DataDir=/home/user/.local/share//akonadi/db_data
+Host=
+Name=akonadi
+Options="UNIX_SOCKET=/run/user/1000/akonadi/mysql.socket"
+ServerPath=/nix/store/fpr3mis9a76hmkkhf5d0i1jsafcmhqp6-mariadb-server-11.4.13/bin/mariadbd
+StartServer=true
